@@ -6,8 +6,16 @@ This script automates the installation and configuration of Zsh, Oh My Zsh, and 
 
 ## Usage
 
+Setup on personal device
+
 ```sh
-bash <(curl -fsSL https://raw.githubusercontent.com/zebra314/simple-zsh-setup/main/setup.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/zebra314/simple-zsh-setup/main/setup-personal.sh)
+```
+
+Setup on shared server
+
+```sh
+bash <(curl -fsSL https://raw.githubusercontent.com/zebra314/simple-zsh-setup/main/setup-shared.sh)
 ```
 
 ## Install List
