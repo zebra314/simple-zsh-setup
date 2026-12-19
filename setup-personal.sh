@@ -106,6 +106,9 @@ touch "$TMUX_CONF"
 
 # Ensure TPM is always initialized after all plugin definitions.
 sed -i "\|^run '~/.tmux/plugins/tpm/tpm'$|d" "$TMUX_CONF"
+if ! grep -Fq 'set -g mouse' "$TMUX_CONF"; then
+    printf '%s\n' 'set -g mouse on' >> "$TMUX_CONF"
+fi
 if ! grep -Fq "tmux-plugins/tmux-sensible" "$TMUX_CONF"; then
     printf '%s\n' "set -g @plugin 'tmux-plugins/tmux-sensible'" >> "$TMUX_CONF"
 fi

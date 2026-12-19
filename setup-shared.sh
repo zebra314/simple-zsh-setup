@@ -137,6 +137,9 @@ clone_once https://github.com/tmux-plugins/tpm.git "$HOME/.tmux/plugins/tpm"
 backup_once_per_run "$TMUX_CONF"
 touch "$TMUX_CONF"
 sed -i "\|^run '~/.tmux/plugins/tpm/tpm'$|d" "$TMUX_CONF"
+if ! grep -Fq 'set -g mouse' "$TMUX_CONF"; then
+    printf '%s\n' 'set -g mouse on' >> "$TMUX_CONF"
+fi
 if ! grep -Fq 'tmux-plugins/tmux-sensible' "$TMUX_CONF"; then
     printf '%s\n' "set -g @plugin 'tmux-plugins/tmux-sensible'" >> "$TMUX_CONF"
 fi
